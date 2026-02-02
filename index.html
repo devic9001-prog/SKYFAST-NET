@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#448aff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    
+    <title>SKYFAST | Soft UI Pro</title>
+    
+    <style>
+        :root { 
+            --bg-color: #e0e5ec;
+            --main-text: #444;
+            --soft-shadow: 9px 9px 16px rgb(163,177,198,0.6), -9px -9px 16px rgba(255,255,255, 0.5);
+            --inner-shadow: inset 6px 6px 12px #b8b9be, inset -6px -6px 12px #ffffff;
+            --accent-blue: #448aff;
+            --accent-pink: #ff4081;
+            --accent-green: #4caf50;
+            --accent-orange: #ff9800;
+        }
+
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: var(--bg-color); color: var(--main-text); margin: 0; padding: 10px; }
+
+        #loginOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-color); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; }
+        .company-logo { font-size: 2.5rem; font-weight: 900; color: var(--accent-blue); text-shadow: 2px 2px 4px #b8b9be, -2px -2px 4px #fff; margin-bottom: 30px; letter-spacing: 3px; }
+        .login-box { padding: 40px 30px; background: var(--bg-color); border-radius: 30px; box-shadow: var(--soft-shadow); width: 85%; max-width: 350px; text-align: center; }
+        .login-box input { width: 100%; margin: 15px 0; padding: 15px; background: var(--bg-color); border: none; border-radius: 15px; box-shadow: var(--inner-shadow); color: var(--main-text); outline: none; box-sizing: border-box; }
+        .login-box button { width: 100%; background: var(--bg-color); color: var(--accent-blue); padding: 15px; border: none; border-radius: 15px; font-weight: bold; cursor: pointer; box-shadow: var(--soft-shadow); margin-top: 10px; }
+
+        .container { max-width: 900px; margin: auto; display: none; }
+        .soft-card { background: var(--bg-color); border-radius: 20px; padding: 20px; margin-bottom: 25px; box-shadow: var(--soft-shadow); position: relative; }
+
+        textarea { width: 100%; height: 120px; background: var(--bg-color); border: none; border-radius: 15px; box-shadow: var(--inner-shadow); color: var(--main-text); padding: 15px; box-sizing: border-box; resize: none; outline: none; }
+        
+        .btn-group { display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
+        .action-btn, select, .manual-input { background: var(--bg-color); border: none; border-radius: 12px; padding: 12px; font-weight: bold; color: var(--main-text); box-shadow: var(--soft-shadow); cursor: pointer; outline: none; }
+        .action-btn:active { box-shadow: var(--inner-shadow); }
+
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 15px; }
+        .stat-card { padding: 15px; text-align: center; border-radius: 15px; box-shadow: var(--inner-shadow); }
+        
+        table { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+        th { padding: 12px; color: var(--accent-blue); border-bottom: 1px solid #c9d1d9; }
+        td { padding: 12px; background: var(--bg-color); text-align: center; }
+        tr td:first-child { border-radius: 12px 0 0 12px; }
+        tr td:last-child { border-radius: 0 12px 12px 0; }
+        tr { box-shadow: 4px 4px 8px rgb(163,177,198,0.2); }
+
+        .net-value { font-size: 20px; color: var(--accent-green); font-weight: bold; }
+        .money-input { background: var(--bg-color); border: none; box-shadow: var(--inner-shadow); padding: 10px; width: 120px; text-align: center; border-radius: 10px; outline: none; }
+
+        .manual-entry-box { display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap; padding: 15px; border-radius: 15px; box-shadow: var(--inner-shadow); }
+        .manual-entry-box input { flex: 1; min-width: 80px; background: transparent; border: none; border-bottom: 1px solid var(--accent-blue); text-align: center; padding: 5px; }
+
+        .save-tools { position: absolute; top: 15px; left: 15px; display: flex; gap: 10px; }
+
+        .profit-section { margin-top: 25px; padding: 20px; border-radius: 20px; background: var(--bg-color); box-shadow: var(--inner-shadow); }
+        .profit-title { color: var(--accent-orange); font-weight: bold; margin-bottom: 15px; border-bottom: 2px dashed #b8b9be; padding-bottom: 5px; }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+            .soft-card { box-shadow: none !important; border: 1px solid #eee; page-break-after: always; }
+            .container { display: block !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="loginOverlay">
+    <div class="company-logo">SKYFAST</div>
+    <div class="login-box">
+        <h3 style="color:var(--accent-blue)">نظام الوكلاء</h3>
+        <input type="text" id="username" placeholder="USER ID">
+        <input type="password" id="password" placeholder="PASSCODE">
+        <button onclick="checkLogin()">AUTHENTICATE</button>
+    </div>
+</div>
+
+<div class="container" id="mainSystem">
+    <div class="soft-card no-print">
+        <textarea id="rawText" placeholder="الصق البيانات هنا..."></textarea>
+        <div class="btn-group">
+            <button class="action-btn" onclick="parseData()" style="color: var(--accent-green);">تحليل</button>
+            <select id="agentSelector" onchange="generateInvoice()" style="flex: 2;">
+                <option value="">-- اختر الوكيل --</option>
+            </select>
+            <button class="action-btn" onclick="clearAllData()" style="color: var(--accent-pink);">مسح الكل</button>
+            <button class="action-btn" onclick="window.print()" style="color: var(--accent-blue);">طباعة</button>
+        </div>
+        </div>
+    </div>
+
+<script>
+  // 1. تسجيل الـ Service Worker للعمل كتطبيق PWA
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js')
+        .then(reg => console.log("SKYFAST PWA Registered", reg))
+        .catch(err => console.log("Service Worker Error", err));
+    });
+  }
+
+  // 2. دوال النظام الأساسية
+  function checkLogin() {
+    if(document.getElementById('username').value === "ameer" && document.getElementById('password').value === "1991") {
+        document.getElementById('loginOverlay').style.display = 'none';
+        document.getElementById('mainSystem').style.display = 'block';
+        if(typeof loadSavedData === "function") loadSavedData();
+    } else { alert("خطأ في البيانات"); }
+  }
+
+  // أضف بقية دوال الجافا سكريبت الخاصة بك هنا (parseData, generateInvoice, إلخ)
+</script>
+
+</body>
+</html>
+
